@@ -657,6 +657,7 @@ function createProjectModules() {
 }
 
 const character = createCharacter();
+const baseHeadScale = character.head.scale.clone();
 
 const workbench = createWorkbench();
 const scanner = createScanner();
@@ -714,7 +715,11 @@ function updateCharacter(time) {
 
   character.head.rotation.y = damp(character.head.rotation.y, pointer.x * 0.22, 0.12);
   character.head.rotation.x = damp(character.head.rotation.x, -pointer.y * 0.12, 0.12);
-  character.head.position.y = 2.58 + (reducedMotion ? 0 : Math.sin(time * 2) * 0.01);
+  const scannerClearance = 1 - Math.min(1, Math.abs(sceneBlend - 1));
+  const headScale = 1 - scannerClearance * 0.09;
+  character.head.scale.copy(baseHeadScale).multiplyScalar(headScale);
+  character.head.position.y = 2.58 - scannerClearance * 0.035
+    + (reducedMotion ? 0 : Math.sin(time * 2) * 0.01);
 
   const blinkPhase = reducedMotion ? 0 : time % 4.7;
   const blink = blinkPhase > 4.54 ? Math.max(0.08, Math.abs(Math.sin((blinkPhase - 4.54) * 20))) : 1;
