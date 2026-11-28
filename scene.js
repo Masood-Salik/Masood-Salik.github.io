@@ -175,10 +175,10 @@ const defaultCharacterParams = {
   eyeSize: 0.098,
   eyeSpacing: 0.22,
   glassesSize: 0.2,
-  beardWidth: 0.78,
-  beardHeight: 1.04,
+  beardWidth: 0.86,
+  beardHeight: 1.08,
   beardDepth: 0.53,
-  beardDrop: -0.49,
+  beardDrop: -0.54,
   hairCoverage: 0.44,
   hairSweepSize: 0.42,
   hairVolume: 0.79,
@@ -540,8 +540,7 @@ function buildHead(head, params) {
     head.add(ear);
   }
 
-  // Fuller side-parted hair: a deeper cap, rear volume, and layered crown locks add
-  // density without lowering the front hairline over the forehead or glasses.
+  // Swept-back hair follows the crown into a high bun.
   const hairVolume = params.hairVolume;
   const hairVolumeDelta = hairVolume - 1;
   const hairCap = mesh(
@@ -563,11 +562,16 @@ function buildHead(head, params) {
   const hairSweep = mesh(
     new THREE.SphereGeometry(params.hairSweepSize * (0.84 + hairVolume * 0.16), 28, 18),
     materials.hair,
-    [-0.15, 0.43, 0.18],
+    [0, 0.46, 0.10],
   );
-  hairSweep.scale.set(1.5, 0.52, 0.64);
+  hairSweep.scale.set(1.32, 0.52, 0.88);
   hairSweep.rotation.z = -0.18;
   head.add(hairSweep);
+
+  const bun = mesh(new THREE.SphereGeometry(0.25, 28, 20), materials.hair, [0, 0.82, -0.36]);
+  bun.scale.set(0.88, 1.08, 0.94);
+  bun.rotation.x = -0.28;
+  head.add(bun);
 
   const crownLocks = [
     [-0.34, 0.42, 0.12, -0.28, 0.96],
@@ -591,6 +595,10 @@ function buildHead(head, params) {
   const beard = mesh(new THREE.SphereGeometry(0.47, 36, 28), materials.beard, [0, params.beardDrop, 0.22]);
   beard.scale.set(params.beardWidth, params.beardHeight, params.beardDepth);
   head.add(beard);
+
+  const upperBeard = mesh(new THREE.SphereGeometry(0.33, 28, 20), materials.beard, [0, params.beardDrop + 0.21, 0.32]);
+  upperBeard.scale.set(params.beardWidth, 0.77, params.beardDepth);
+  head.add(upperBeard);
 
   for (const side of [-1, 1]) {
     const moustache = mesh(new THREE.CapsuleGeometry(0.055, 0.22, 5, 10), materials.beard, [side * 0.11, -0.11, 0.49]);
@@ -645,7 +653,7 @@ function buildHead(head, params) {
       materials.silver,
       [side * params.eyeSpacing, 0.09, 0.59],
     );
-    lensFrame.scale.set(1.08, 0.88, 1);
+    lensFrame.scale.set(1.12, 0.79, 1);
     head.add(lensFrame);
 
     const temple = roundedBox(0.26, 0.018, 0.018, materials.silver, [side * 0.44, 0.09, 0.48]);
@@ -1497,7 +1505,6 @@ const sceneObserver = new IntersectionObserver(
 
     const lightHeader = targetScene === 1;
     document.querySelector(".site-header").style.color = lightHeader ? "#ffffff" : "#171714";
-    document.querySelector(".brand small").style.color = lightHeader ? "#9eb8df" : "#736b60";
     document.querySelector(".site-header nav").style.background = lightHeader
       ? "rgba(6, 26, 64, .78)"
       : "rgba(243, 234, 217, .84)";
