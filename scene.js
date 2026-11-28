@@ -71,9 +71,9 @@ scene.add(warmLight);
 // Archive/Character_References/scene.js (masood-lab-cute-interactive-preview.png).
 const materials = {
   skin: new THREE.MeshStandardMaterial({ color: 0xb97954, roughness: 0.78 }),
-  skinLight: new THREE.MeshStandardMaterial({ color: 0xce9068, roughness: 0.75 }),
+  skinLight: new THREE.MeshStandardMaterial({ color: 0xbc896b, roughness: 0.75 }),
   hair: new THREE.MeshStandardMaterial({ color: 0x17130f, roughness: 0.94 }),
-  beard: new THREE.MeshStandardMaterial({ color: 0x1b1511, roughness: 1 }),
+  beard: new THREE.MeshStandardMaterial({ color: 0x141313, roughness: 1 }),
   lip: new THREE.MeshStandardMaterial({ color: 0x8e4e45, roughness: 0.94 }),
   navy: new THREE.MeshStandardMaterial({ color: 0x293b56, roughness: 0.67 }),
   navyDark: new THREE.MeshStandardMaterial({ color: 0x3c5272, roughness: 0.65 }),
@@ -169,21 +169,21 @@ const roundedBox = (width, height, depth, material, position = [0, 0, 0]) =>
 // press T) overrides these live and persists changes to localStorage so adjustments
 // survive a reload without touching code.
 const defaultCharacterParams = {
-  headWidth: 0.8,
-  headHeight: 1.15,
-  headDepth: 0.82,
-  eyeSize: 0.098,
-  eyeSpacing: 0.22,
-  glassesSize: 0.2,
-  beardWidth: 0.86,
+  headWidth: 0.76,
+  headHeight: 1.09,
+  headDepth: 0.89,
+  eyeSize: 0.083,
+  eyeSpacing: 0.205,
+  glassesSize: 0.183,
+  beardWidth: 0.92,
   beardHeight: 1.08,
-  beardDepth: 0.53,
-  beardDrop: -0.54,
+  beardDepth: 0.66,
+  beardDrop: -0.49,
   hairCoverage: 0.44,
   hairSweepSize: 0.42,
   hairVolume: 0.79,
   moustacheSize: 0.75,
-  earSize: 1.14,
+  earSize: 0.9,
   mouthWidth: 1.28,
   mouthThickness: 1.15,
   neckWidth: 1.16,
@@ -193,7 +193,7 @@ const defaultCharacterParams = {
 
 let characterParams = { ...defaultCharacterParams };
 try {
-  const saved = JSON.parse(localStorage.getItem("masood-character-params") || "null");
+  const saved = JSON.parse(localStorage.getItem("masood-character-params-v2") || "null");
   if (saved) characterParams = { ...characterParams, ...saved };
 } catch (error) {
   // Ignore malformed saved state and fall back to defaults.
@@ -535,7 +535,7 @@ function buildHead(head, params) {
   head.add(face);
 
   for (const side of [-1, 1]) {
-    const ear = mesh(new THREE.SphereGeometry(0.125, 20, 14), materials.skinLight, [side * 0.53, 0.01, -0.01]);
+    const ear = mesh(new THREE.SphereGeometry(0.125, 20, 14), materials.skinLight, [side * 0.446, 0.015, 0.035]);
     ear.scale.set(0.72 * params.earSize, 1.08 * params.earSize, 0.54 * params.earSize);
     head.add(ear);
   }
@@ -546,9 +546,9 @@ function buildHead(head, params) {
   const hairCap = mesh(
     new THREE.SphereGeometry(0.59, 36, 24, 0, Math.PI * 2, 0, Math.PI * params.hairCoverage),
     materials.hair,
-    [0, 0.31, -0.04],
+    [0, 0.35, -0.06],
   );
-  hairCap.scale.set(1 + hairVolumeDelta * 0.2, 0.92 + hairVolumeDelta * 0.16, 0.96 + hairVolumeDelta * 0.14);
+  hairCap.scale.set(0.87 + hairVolumeDelta * 0.2, 0.76 + hairVolumeDelta * 0.16, 0.90 + hairVolumeDelta * 0.14);
   head.add(hairCap);
 
   const rearHair = mesh(
@@ -562,13 +562,13 @@ function buildHead(head, params) {
   const hairSweep = mesh(
     new THREE.SphereGeometry(params.hairSweepSize * (0.84 + hairVolume * 0.16), 28, 18),
     materials.hair,
-    [0, 0.46, 0.10],
+    [0, 0.45, 0.072],
   );
-  hairSweep.scale.set(1.32, 0.52, 0.88);
+  hairSweep.scale.set(1.16, 0.42, 0.86);
   hairSweep.rotation.z = -0.18;
   head.add(hairSweep);
 
-  const bun = mesh(new THREE.SphereGeometry(0.25, 28, 20), materials.hair, [0, 0.82, -0.36]);
+  const bun = mesh(new THREE.SphereGeometry(0.25, 28, 20), materials.hair, [-0.06, 0.77, -0.37]);
   bun.scale.set(0.88, 1.08, 0.94);
   bun.rotation.x = -0.28;
   head.add(bun);
@@ -591,85 +591,97 @@ function buildHead(head, params) {
     head.add(lock);
   });
 
-  // Full beard, moustache, and brows.
-  const beard = mesh(new THREE.SphereGeometry(0.47, 36, 28), materials.beard, [0, params.beardDrop, 0.22]);
-  beard.scale.set(params.beardWidth, params.beardHeight, params.beardDepth);
+  // Shape the beard from broad cheeks into a long, rounded lower edge.
+  const beardGeometry = new THREE.SphereGeometry(1, 64, 42);
+  const beardVertices = beardGeometry.attributes.position;
+  for (let i = 0; i < beardVertices.count; i++) {
+    const x = beardVertices.getX(i);
+    const y = beardVertices.getY(i);
+    const z = beardVertices.getZ(i);
+    const angle = Math.atan2(x, z);
+    const taper = 0.94 + 0.16 * y;
+    const strand = Math.sin(angle * 28 + y * 3) * 0.012 * (1 - Math.abs(y));
+    const top = z > 0 ? y - 0.24 * z * Math.max(y, 0) : y;
+    beardVertices.setXYZ(i, x * (taper + strand), top, z * (1 + strand));
+  }
+  beardGeometry.computeVertexNormals();
+  const beard = mesh(beardGeometry, materials.beard, [0, params.beardDrop, 0.23]);
+  beard.scale.set(0.45 * params.beardWidth, 0.45 * params.beardHeight, 0.47 * params.beardDepth);
   head.add(beard);
 
-  const upperBeard = mesh(new THREE.SphereGeometry(0.33, 28, 20), materials.beard, [0, params.beardDrop + 0.21, 0.32]);
-  upperBeard.scale.set(params.beardWidth, 0.77, params.beardDepth);
-  head.add(upperBeard);
-
   for (const side of [-1, 1]) {
-    const moustache = mesh(new THREE.CapsuleGeometry(0.055, 0.22, 5, 10), materials.beard, [side * 0.11, -0.11, 0.49]);
+    const sideburn = mesh(new THREE.SphereGeometry(0.20, 24, 16), materials.beard, [
+      side * params.beardWidth * 0.38, -0.23, 0.263,
+    ]);
+    sideburn.scale.set(0.42, 1.19, 0.55);
+    sideburn.rotation.z = side * -0.26;
+    head.add(sideburn);
+
+    const moustache = mesh(new THREE.CapsuleGeometry(0.048, 0.22, 5, 10), materials.beard, [side * 0.098, -0.196, 0.507]);
     moustache.scale.setScalar(params.moustacheSize);
-    moustache.rotation.z = Math.PI / 2 + side * 0.18;
+    moustache.rotation.z = Math.PI / 2 + side * 0.17;
     head.add(moustache);
 
-    const brow = mesh(new THREE.CapsuleGeometry(0.026, 0.17, 4, 8), materials.hair, [side * 0.19, 0.11, 0.48]);
+    const brow = mesh(new THREE.CapsuleGeometry(0.021, 0.15, 4, 8), materials.hair, [side * 0.19, 0.215, 0.422]);
     brow.rotation.z = Math.PI / 2 + side * 0.04;
     head.add(brow);
   }
 
-  // Larger eyes, warm cheeks, and tiny catchlights for a friendly, toy-like charm.
+  // Narrower eyes sit under the brows and follow the pointer behind the frames.
   const eyes = [];
   const pupils = [];
   for (const side of [-1, 1]) {
     const eye = mesh(
       new THREE.SphereGeometry(params.eyeSize, 24, 18),
       materials.eyeWhite,
-      [side * params.eyeSpacing, 0.09, 0.485],
+      [side * params.eyeSpacing, 0.09, 0.463],
     );
-    eye.scale.set(1, 0.98, 0.38);
+    eye.scale.set(1, 0.47, 0.32);
     head.add(eye);
     eyes.push(eye);
 
     const iris = mesh(
-      new THREE.SphereGeometry(params.eyeSize * 0.48, 18, 14),
+      new THREE.SphereGeometry(params.eyeSize * 0.42, 18, 14),
       materials.pupil,
-      [side * params.eyeSpacing, 0.082, 0.572],
+      [side * params.eyeSpacing, 0.085, 0.491],
     );
     head.add(iris);
     pupils.push(iris);
 
-    const catchlight = mesh(new THREE.SphereGeometry(0.014, 12, 8), materials.catchlight, [
-      side * 0.185,
-      0.112,
-      0.618,
-    ]);
-    catchlight.castShadow = false;
-    head.add(catchlight);
-
-    const cheek = mesh(new THREE.SphereGeometry(0.075, 18, 12), materials.blush, [side * 0.38, -0.06, 0.495]);
-    cheek.scale.set(1.2, 0.62, 0.24);
-    cheek.castShadow = false;
-    head.add(cheek);
   }
 
-  // Large thin metal glasses.
+  // Rounded rectangular metal frames follow the shape in the reference photo.
+  const framePoints = [
+    [-0.92, 0.48], [-0.63, 0.66], [0.56, 0.64], [0.96, 0.38],
+    [0.86, -0.30], [0.47, -0.57], [-0.53, -0.55], [-0.89, -0.25],
+  ];
   for (const side of [-1, 1]) {
     const lensFrame = mesh(
-      new THREE.TorusGeometry(params.glassesSize, 0.015, 10, 40),
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(
+        framePoints.map(([x, y]) => new THREE.Vector3(x * params.glassesSize, y * params.glassesSize, 0)),
+        true,
+        "centripetal",
+      ), 48, 0.009, 8, true),
       materials.silver,
-      [side * params.eyeSpacing, 0.09, 0.59],
+      [side * params.eyeSpacing, 0.09, 0.541],
     );
-    lensFrame.scale.set(1.12, 0.79, 1);
+    lensFrame.rotation.y = side * 0.13;
     head.add(lensFrame);
 
-    const temple = roundedBox(0.26, 0.018, 0.018, materials.silver, [side * 0.44, 0.09, 0.48]);
+    const temple = roundedBox(0.26, 0.018, 0.018, materials.silver, [side * 0.405, 0.122, 0.45]);
     temple.rotation.y = side * 0.62;
     head.add(temple);
   }
 
-  const bridge = roundedBox(0.11, 0.018, 0.018, materials.silver, [0, 0.09, 0.59]);
+  const bridge = roundedBox(0.11, 0.018, 0.018, materials.silver, [0, 0.128, 0.541]);
   head.add(bridge);
 
   // Nose and a small visible lower lip.
   const nose = mesh(new THREE.SphereGeometry(0.075, 16, 12), materials.skinLight, [0, 0, 0.55]);
-  nose.scale.set(0.74, 1.2, 0.82);
+  nose.scale.set(0.69, 1.13, 0.91);
   head.add(nose);
 
-  const lip = roundedBox(0.15, 0.025, 0.018, materials.lip, [0, -0.21, 0.57]);
+  const lip = roundedBox(0.112, 0.012, 0.014, materials.lip, [0, -0.222, 0.54]);
   lip.scale.set(params.mouthWidth, params.mouthThickness, 1);
   head.add(lip);
 
@@ -1181,7 +1193,7 @@ function applyCharacterTuning(nextParams) {
   character.eyes.push(...eyes);
   character.pupils.length = 0;
   character.pupils.push(...pupils);
-  localStorage.setItem("masood-character-params", JSON.stringify(characterParams));
+  localStorage.setItem("masood-character-params-v2", JSON.stringify(characterParams));
 }
 
 setupTuningPanel(characterParams, defaultCharacterParams, applyCharacterTuning);
@@ -1296,12 +1308,12 @@ function updateCharacter(time) {
   const blinkPhase = reducedMotion ? 0 : time % 4.7;
   const blink = blinkPhase > 4.54 ? Math.max(0.08, Math.abs(Math.sin((blinkPhase - 4.54) * 20))) : 1;
   character.eyes.forEach((eye) => {
-    eye.scale.y = 0.98 * blink;
+    eye.scale.y = 0.47 * blink;
   });
   character.pupils.forEach((pupil, index) => {
     const side = index === 0 ? -1 : 1;
-    pupil.position.x = side * characterParams.eyeSpacing + pointer.x * 0.028;
-    pupil.position.y = 0.082 + pointer.y * 0.02;
+    pupil.position.x = side * characterParams.eyeSpacing + pointer.x * 0.018;
+    pupil.position.y = 0.085 + pointer.y * 0.009;
     pupil.scale.y = blink;
   });
 }
