@@ -1,5 +1,5 @@
 import * as T from "../vendor/three-runtime.min.js";
-import {buildPortrait} from "./portrait.js?v=4";
+import {buildPortrait} from "./portrait.js?v=5";
 
 const viewer=document.querySelector(".viewer");
 const canvas=viewer.querySelector("canvas");

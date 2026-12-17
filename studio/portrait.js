@@ -216,20 +216,38 @@ function complexion(sheet, back) {
   });
 }
 
-// The ear is a curved shell with a raised helix and recessed concha.
+// The rim follows the profile texture, from the rear edge around the lobe
+// and up to the helix. Coordinates are in a 3x crop based at (1170,320).
+const outline = new T.CatmullRomCurve3([
+  [541,342],[513,405],[482,476],[438,545],[381,593],[313,642],
+  [253,658],[202,641],[177,609],[180,550],[201,478],[213,434],
+  [207,379],[218,326],[245,271],[287,214],[343,158],[407,130],
+  [464,144],[515,182],[545,231],[551,291]
+].map(([x,y])=>new T.Vector3(x,y,0)),true);
+
 function ear(side) {
-  return surface(60,36,(u,v)=>{
-    const a=u*2*PI,t=sin(v*PI);
-    const p=t*cos(a), q=t*sin(a), shell=cos(v*PI);
-    const ridge=bell(t-.79,.14)*9 - 8*bell(t,.3);
-    // Set the lobe into the jaw, leaving a narrow shadow behind the helix.
-    const lobe=smooth(q,.46,1);
-    const x=side*(221+p*22-q*8+shell*16+ridge*.49-lobe*5);
-    const y=442+80*q;
-    const z=-65-60*p+shell*8+lobe*6;
-    return [x,y,z,398+side*(220+p*18-q*6),431+69*q,
-      1280+64*p,446+78*q,.97,smooth(v,.43,.55),
-      627-side*(311+17*p),653+86*q];
+  return surface(100,54,(u,v)=>{
+    const edge=outline.getPointAt(u);
+    const radius=sin(PI*v), shell=cos(PI*v);
+    const s=353+(edge.x-353)*radius, t=375+(edge.y-375)*radius;
+    const upper=1-smooth(t,423,580);
+    const lip=smooth(s,245,327)*upper;
+    const outer=bell(radius-.89,.12)*9*lip;
+    const inner=bell(s-441+.29*(t-340),36)*bell(t-335,156)*8;
+    const bowl=bell(s-327,82)*bell(t-369,88)*10;
+    const tragus=bell(s-226,33)*bell(t-412,54)*9;
+    const lobe=bell(s-262,87)*bell(t-568,75);
+    const fold=outer+inner-bowl+tragus+6*lobe;
+    // The helix rolls outwards. The back rounds into the skull at the root.
+    const thickness=T.MathUtils.lerp(29,13,smooth(shell,-.5,.24));
+    const x=224+.101*(s-352)-.012*(t-375)+shell*thickness
+      +fold*smooth(shell,-.18,.32)+4*lobe-8*(1-smooth(s,210,280));
+    const y=351+(t-130)*.329;
+    const z=-71-(s-353)*.331+shell*4;
+    // Keep hair from the texture border off the rolled rim and back.
+    const inset=1-.061*smooth(radius,.83,1);
+    return [side*x,y,z,0,0,1170+(353+(s-353)*inset)/3,320+(375+(t-375)*inset)/3,
+      1,smooth(v,.482,.635),627-side*(311+.066*(s-350)),644+.275*(t-375)];
   });
 }
 
@@ -257,9 +275,9 @@ function spectacles(parent) {
     for(let i=0;i<pts.count;i++) pts.setZ(i,depth(abs(pts.getX(i)),-pts.getY(i)));
     pane.computeVertexNormals();
     mesh(parent,pane,gloss);
-    const arm=[[185*s,371,246],[200*s,371,244],[217*s,368,142],[226*s,364,17],[224*s,371,-63]];
+    const arm=[[185*s,371,246],[200*s,371,244],[217*s,368,142],[222*s,361,21],[219*s,360,-47]];
     pipe(parent,arm,4.4,silver);
-    pipe(parent,[[223*s,364,20],[225*s,367,-53],[218*s,380,-95],[215*s,423,-130]],5.4,arms);
+    pipe(parent,[[219*s,360,-47],[216*s,363,-75],[205*s,378,-95],[183*s,402,-96],[163*s,426,-92]],5.4,arms);
     mesh(parent,new T.BoxGeometry(17,10,9),silver,192*s,371,245);
     pipe(parent,[[30*s,402,284],[39*s,398,275],[43*s,411,268]],2,silver);
     mesh(parent,new T.SphereGeometry(1,16,10),gloss,45*s,413,265).scale.set(7,14,7);
