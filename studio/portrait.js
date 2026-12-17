@@ -109,15 +109,26 @@ function cranium() {
     const ears=smooth(y,305,370)*(1-smooth(y,489,547));
     su=T.MathUtils.lerp(su,1133+106*(h-.98),ears);
     sv-=57*smooth(h,1.37,1.86)*ears;
+    su=min(su,1196+240*smooth(y,517,556)+240*(1-smooth(y,290,360)));
     su=T.MathUtils.lerp(su,1012+52*(h-1.68),smooth(h,1.72,2.9)*smooth(y,550,683));
     su-=smooth(y,730,825)*smooth(h,1.48,2.85)*144;
     sv-=smooth(y,768,858)*48;
-    const rear=smooth(h,1.61-.15*ears,2.38-.5*ears)*(1-smooth(y,610,664));
+    const rear=smooth(h,1.61-.15*ears,2.38-.5*ears)*(1-smooth(y,580,646));
     const bx=627-x*(1.43-.22*smooth(y,350,570));
     const by=min(946,42+1.43*(y-31))+max(0,105-y)*.45;
     fu=T.MathUtils.lerp(fu,390+211*sa,temple*.4);
     fu=T.MathUtils.lerp(fu,391+x*.91,scalp);
     const mix=smooth(h,.92-.08*beard,1.3-.04*beard);
+    // Ease the underside of the jaw onto the same projection as the neck.
+    const jawline=z-.64*(y-670);
+    const join=smooth(y,490,567)*(1-smooth(jawline,-38,41));
+    if(join>0){
+      const t=(y-423)/405;
+      const nape=smooth(-z,58,156);
+      return [px,py,z,fu,y,T.MathUtils.lerp(su,1250-z*.34,join),
+        T.MathUtils.lerp(sv,571+t*143,join),mix,T.MathUtils.lerp(rear,nape,join),
+        T.MathUtils.lerp(bx,627-1.45*x,join),T.MathUtils.lerp(by,612+420*t,join)];
+    }
     return [px,py,z,fu,y,su,sv,mix,rear,bx,by];
   });
 }
@@ -133,7 +144,7 @@ function curls(parent, geometry) {
     const crown=y<127+sin(x*.035)*12+min(121,.0023*x*x) || (abs(x)>205 && y<337);
     const beard=y>587 || (y>517 && abs(x)>138);
     if(!crown && !beard) continue;
-    if(!crown && z<0 || rand()>.64) continue;
+    if((!crown && z<max(-10,.64*(y-655))) || rand()>.64) continue;
     const n=new T.Vector3().fromBufferAttribute(normal,i);
     const origin=V(x,y,z).addScaledVector(n,-2);
     const length=rand()*(crown?26-19*smooth(y,140,260):14)+4;
@@ -195,7 +206,7 @@ function ear(side) {
     const a=u*2*PI,t=sin(v*PI);
     const p=t*cos(a), q=t*sin(a), shell=cos(v*PI);
     const ridge=bell(t-.79,.14)*9 - 8*bell(t,.3);
-    const x=side*(216+p*24-q*8+shell*16+ridge*.49);
+    const x=side*(217+p*23-q*8+shell*16+ridge*.49);
     const y=439+76*q;
     const z=-65-60*p+shell*8;
     return [x,y,z,398+side*(220+p*18-q*6),431+69*q,
@@ -272,7 +283,7 @@ function suit(group,skin) {
     const a=2*PI*(u-.5), y=314+405*v;
     const [r,f,b]=section(throat,y);
     const z=(b+f)/2+(f-b)/2*cos(a);
-    const nape=smooth(abs(a),1.74,2.61);
+    const nape=smooth(-z,58,156);
     const sideX=1250-z*.34;
     const sideY=571+143*v;
     return [r*sin(a),y,z,sideX,sideY,sideX,sideY,0,nape,627-230*sin(a),min(950,612+420*v)];
@@ -295,7 +306,7 @@ function suit(group,skin) {
     const geo=surface(20,72,(u,v)=>{
       const y=y0+(end-y0)*v, [l,r]=section(rows,y);
       const x=s*(l*(1-u)+r*u);
-      const z=cloth(x,y)+offset*.54+sin(PI*u)*3;
+      const z=cloth(x,y)+offset*.36+sin(PI*u)*2.2;
       return [x,y,z,768+2*x,1024-1024*v];
     });
     mesh(group,geo,mat);
