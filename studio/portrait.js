@@ -16,16 +16,17 @@ function mesh(parent, geometry, material, x=0, y=0, z=0) {
 }
 
 function surface(n, m, sample) {
-  const points=[], front=[], side=[], blend=[], rear=[], throat=[], triangles=[];
+  const points=[], front=[], side=[], blend=[], rear=[], throat=[], cheeks=[], triangles=[];
   for(let j=0; j<=m; j++) {
     for(let i=0; i<=n; i++) {
-      const [x,y,z,u=0,v=0,s=0,t=0,b=0,back=0,bx=0,by=0,skin=0] = sample(i/n, j/m);
+      const [x,y,z,u=0,v=0,s=0,t=0,b=0,back=0,bx=0,by=0,skin=0,cheek=0] = sample(i/n, j/m);
       points.push(x,-y,z);
       front.push(u/1536,1-v/1024);
       side.push(s/1536,1-t/1024);
       blend.push(b);
       rear.push(bx/1254,1-by/1254,back);
       throat.push(skin);
+      cheeks.push(cheek);
       if(i && j) {
         const k=j*(n+1)+i;
         triangles.push(k-n-2,k-1,k-n-1,k-1,k,k-n-1);
@@ -38,6 +39,7 @@ function surface(n, m, sample) {
   geo.setAttribute("profile",new T.Float32BufferAttribute(side,2));
   geo.setAttribute("rear",new T.Float32BufferAttribute(rear,3));
   geo.setAttribute("throat",new T.Float32BufferAttribute(throat,1));
+  geo.setAttribute("cheek",new T.Float32BufferAttribute(cheeks,1));
   geo.setAttribute("weight",new T.Float32BufferAttribute(blend,1));
   geo.setIndex(triangles);
   geo.computeVertexNormals();
@@ -64,8 +66,8 @@ const skull = [
   [268,229,248,-291],[320,225,246,-294],[369,213,232,-280],
   [418,208,243,-261],[465,211,247,-242],[512,212,263,-222],
   [555,211,279,-202],[598,209,287,-169],[655,207,305,-105],
-  [702,204,312,-46],[740,198,316,-11],[783,188,313,27],
-  [815,159,302,81],[838,119,283,119],[851,74,256,158],[858,1,211,209]
+  [702,204,312,-32],[740,198,316,8],[783,188,313,57],
+  [815,159,302,115],[838,119,283,160],[851,74,256,190],[858,1,225,223]
 ];
 function facialDepth(x,y){
   const u=min(49.999,x/4),v=T.MathUtils.clamp((y-216)/4,0,101.999);
@@ -76,7 +78,7 @@ function facialDepth(x,y){
 
 // Position of the beard edge measured from the ear toward the chin.
 function beardEdge(y) {
-  return -5+.19*(y-562)+.0022*max(0,y-633)**2;
+  return -11+.46*(y-536)+.0031*max(0,y-697)**2;
 }
 
 function cranium() {
@@ -101,7 +103,9 @@ function cranium() {
     const textureAmount=hair*(1-smooth(y,550,602)*smooth(-z,24,80));
     const curl=textureAmount*(sin(39*a+y*.078)+sin(15*a-y*.12)+.68*sin(81*a+y*.19));
     z+=ca*curl*2.1;
-    const px=x+sa*curl*2.1, py=y+curl*1.45;
+    // Tuck the trimmed underside toward the neck without narrowing the chin.
+    const taper=smooth(y,510,621)*(1-smooth(y,742,818))*(1-smooth(z-beardEdge(y),-12,66));
+    const px=x*(1-.19*taper)+sa*curl*2.1, py=y+curl*1.45;
     let fu=391+x-12*near*bell(y-431,188)+5*bell(y-690,148);
     let su=1200-z, sv=y;
     // Walk through the temple in angle space to exclude the profile's far eye.
@@ -139,7 +143,12 @@ function cranium() {
     // so turning or nodding cannot reveal a second patch at the collar.
     const hairline=603-16*(x/160)**2-27*smooth(d,148,203)+1.5*sin(x*.27)+.45*curl;
     const skin=underEar*T.MathUtils.lerp(1,smooth(y,hairline-22,hairline+17),nape);
-    return [px,py,z,fu,y-16*cheek,su,sv,mix,rear,bx,by,skin];
+    // Curve the cheek line from the sideburn into the moustache.
+    const line=35+.21*(y-385)+.006*max(0,y-427)**2;
+    const corner=534-y-.005*max(0,135-z)**2;
+    const bare=smooth(y,355,419)*smooth(corner,-14,16)*smooth(d,95,160)*
+      smooth(z-line,-16,24)*(1-smooth(z,152,220));
+    return [px,py,z,fu,y-16*cheek,su,sv,mix,rear,bx,by,skin,bare];
   });
 }
 
@@ -153,9 +162,9 @@ function curls(parent, geometry) {
     const x=position.getX(i),y=-position.getY(i),z=position.getZ(i);
     const crown=y<127+sin(x*.035)*12+min(121,.0023*x*x) ||
       (abs(x)>199 && y<391-49*smooth(z,-36,93)) || (z<-157 && y<473);
-    const beard=y>587 || (y>548-39*smooth(abs(x),139,190) && abs(x)>138);
+    const beard=y>587 || (y>550-12*smooth(abs(x),139,190) && abs(x)>138);
     if(!crown && !beard) continue;
-    if((!crown && z<beardEdge(y)-2) || rand()>.64) continue;
+    if((!crown && z<beardEdge(y)+5) || rand()>.64) continue;
     const n=new T.Vector3().fromBufferAttribute(normal,i);
     const origin=V(x,y,z).addScaledVector(n,-2);
     const length=rand()*(crown?26-15*smooth(y,140,260):14)+4;
@@ -182,14 +191,18 @@ function complexion(sheet, back) {
     uniforms:{sheet:{value:sheet},back:{value:back}},
     vertexShader:`
       attribute vec2 profile;
-      attribute float weight, throat;
+      attribute float weight, throat, cheek;
       attribute vec3 rear;
       varying vec2 faceUV, sideUV;
       varying float fade;
       varying vec3 skinUV;
+      varying vec4 cheekUV;
       varying vec3 N, occiput;
       void main(){
         N=normalMatrix*normal; occiput=rear;
+        // Sample the clean area below the eye, shading toward the sideburn.
+        float shade=mix(.63,.94,smoothstep(38.,182.,position.z));
+        cheekUV=vec4((1134.-.51*position.z)/1536.,1.-(389.-.34*(position.y+377.))/1024.,cheek,shade);
         float neckX=1254.-.19*position.z+.19*position.x*smoothstep(65.,140.,-position.z);
         skinUV=vec3(neckX/1536.,1.-(568.-.42*(position.y+444.))/1024.,throat);
         faceUV=uv; sideUV=profile; fade=weight;
@@ -200,12 +213,14 @@ function complexion(sheet, back) {
       varying vec2 faceUV, sideUV;
       varying float fade;
       varying vec3 skinUV;
+      varying vec4 cheekUV;
       varying vec3 N, occiput;
       void main(){
         vec3 n=normalize(N);
         vec3 base=mix(texture2D(sheet,faceUV).rgb,texture2D(sheet,sideUV).rgb,fade);
         base=mix(base,texture2D(back,occiput.xy).rgb,occiput.z);
         base=mix(base,texture2D(sheet,skinUV.xy).rgb,skinUV.z);
+        base=mix(base,texture2D(sheet,cheekUV.xy).rgb*cheekUV.w,cheekUV.z);
         float light=dot(n,normalize(vec3(-0.56,.48,.86)));
         vec3 colour=base*(.84+.235*light);
         float rim=pow(1.-abs(n.z),3.)*max(.0,n.y*.6+n.x*.8);
@@ -326,7 +341,7 @@ function suit(group,skin) {
   // White collar follows the nape around to the open front.
   mesh(group,surface(96,18,(u,v)=>{
     const a=2*PI*(u-.5),y=612+67*v+77*(1+cos(a))*.5;
-    return [(179+16*v)*sin(a),y,(167+15*v)*cos(a)-25];
+    return [(179+16*v)*sin(a),y,(167+15*v)*cos(a)-25+21*max(0,cos(a))];
   }),shirt);
   mesh(group, surface(104,76,(u,v)=>{
     const y=654+826*v;
