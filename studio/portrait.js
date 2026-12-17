@@ -98,7 +98,8 @@ function cranium() {
     if(blend>0) z=T.MathUtils.lerp(z,facialDepth(d,y),blend);
     // Add fine curls to the silhouette without displacing the skin.
     const hair=max(1-smooth(y,139,183), smooth(y,530,608), smooth(h,1.16,1.7));
-    const curl=hair*(sin(39*a+y*.078)+sin(15*a-y*.12)+.68*sin(81*a+y*.19));
+    const textureAmount=hair*(1-smooth(y,550,602)*smooth(-z,24,80));
+    const curl=textureAmount*(sin(39*a+y*.078)+sin(15*a-y*.12)+.68*sin(81*a+y*.19));
     z+=ca*curl*2.1;
     const px=x+sa*curl*2.1, py=y+curl*1.45;
     let fu=391+x-12*near*bell(y-431,188)+5*bell(y-690,148);
@@ -121,8 +122,8 @@ function cranium() {
     su-=smooth(y,730,825)*smooth(h,1.48,2.85)*144;
     sv-=smooth(y,768,858)*48;
     const rear=smooth(h,1.61-.15*ears,2.38-.5*ears)*(1-smooth(y,580,646));
-    const bx=627-x*(1.43-.22*smooth(y,350,570));
-    const by=min(928,42+1.39*(y-31))+max(0,105-y)*.45;
+    const bx=627-x*(1.43-.36*smooth(y,350,570));
+    const by=min(884,42+1.41*(y-31))+max(0,105-y)*.45;
     fu=T.MathUtils.lerp(fu,390+211*sa,temple*.4);
     fu=T.MathUtils.lerp(fu,391+x*.91,scalp);
     const mix=smooth(h,.92-.08*beard,1.3-.04*beard);
@@ -133,8 +134,11 @@ function cranium() {
     // would drag the ear and sideburn across the underside of the jaw.
     const jawline=z-beardEdge(y);
     const underEar=smooth(y,430,506)*(1-smooth(jawline,-17,20));
-    const nape=smooth(-z,76,168);
-    const skin=underEar*(1-nape);
+    const nape=smooth(-z,50,141);
+    // Taper the back hairline at the skull. Keep all hair off the neck mesh
+    // so turning or nodding cannot reveal a second patch at the collar.
+    const hairline=603-16*(x/160)**2-27*smooth(d,148,203)+1.5*sin(x*.27)+.45*curl;
+    const skin=underEar*T.MathUtils.lerp(1,smooth(y,hairline-22,hairline+17),nape);
     return [px,py,z,fu,y-16*cheek,su,sv,mix,rear,bx,by,skin];
   });
 }
@@ -186,7 +190,8 @@ function complexion(sheet, back) {
       varying vec3 N, occiput;
       void main(){
         N=normalMatrix*normal; occiput=rear;
-        skinUV=vec3((1256.-.26*position.z)/1536.,1.-(568.-.42*(position.y+444.))/1024.,throat);
+        float neckX=1254.-.19*position.z+.19*position.x*smoothstep(65.,140.,-position.z);
+        skinUV=vec3(neckX/1536.,1.-(568.-.42*(position.y+444.))/1024.,throat);
         faceUV=uv; sideUV=profile; fade=weight;
         gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);
       }`,
@@ -291,15 +296,14 @@ function suit(group,skin) {
         diffuseColor.rgb*=.96+.08*grain-.59*ao;`);
     };
   }
-  const throat=[[314,144,123,-191],[430,167,121,-191],[540,166,130,-170],[615,173,131,-179],[719,182,158,-194]];
+  const throat=[[314,144,123,-171],[430,167,121,-166],[540,166,130,-170],[615,173,131,-179],[719,182,158,-194]];
   mesh(group,surface(84,36,(u,v)=>{
     const a=2*PI*(u-.5), y=314+405*v;
     const [r,f,b]=section(throat,y);
     const z=(b+f)/2+(f-b)/2*cos(a);
-    const nape=smooth(-z,76,168);
-    const sideX=1256-z*.26;
+    const sideX=1254-z*.19+.19*r*sin(a)*smooth(-z,65,140);
     const sideY=568+.42*(y+109-444);
-    return [r*sin(a),y,z,sideX,sideY,sideX,sideY,0,nape,627-202*sin(a),min(948,677+335*v)];
+    return [r*sin(a),y,z,sideX,sideY];
   }),skin);
   // White collar follows the nape around to the open front.
   mesh(group,surface(96,18,(u,v)=>{
