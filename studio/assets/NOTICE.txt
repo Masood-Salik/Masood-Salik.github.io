@@ -1,0 +1,7 @@
+The fitted depth surface in depth.js is an adaptation of the MediaPipe canonical face model.
+Copyright 2020 The MediaPipe Authors. Licensed under the Apache License, Version 2.0.
+https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj
+
+Changes: fitted to the approved generated portrait using the corresponding MediaPipe landmarks, symmetrized and resampled as a depth field. All fitting took place locally. The site does not collect facial data or use a camera.
+
+DM Sans is distributed under the SIL Open Font License in OFL.txt.
