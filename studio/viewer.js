@@ -1,5 +1,5 @@
 import * as T from "../vendor/three-runtime.min.js";
-import {buildPortrait} from "./portrait.js?v=2";
+import {buildPortrait} from "./portrait.js?v=3";
 
 const viewer=document.querySelector(".viewer");
 const canvas=viewer.querySelector("canvas");
@@ -102,10 +102,10 @@ async function start(){
     if(!e.isPrimary) return;
     if(down) {
       pose.spin=down.start+(e.clientX-down.x)*5.5/canvas.clientWidth;
-      pose.nod=T.MathUtils.clamp((e.clientY-down.y)/canvas.clientWidth,-.13,.13);
+      pose.nod=T.MathUtils.clamp((e.clientY-down.y)/canvas.clientWidth,-.06,.13);
     } else if(!reduced.matches && e.pointerType==="mouse"){
       pose.turn=(e.offsetX/canvas.clientWidth-.5)*.55;
-      pose.nod=(e.offsetY/canvas.clientHeight-.44)*.24;
+      pose.nod=(e.offsetY/canvas.clientHeight-.44)*.14;
     }
     schedule();
   };
