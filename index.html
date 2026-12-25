@@ -3,27 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#f3ead9" />
+    <meta name="theme-color" content="#eef3f9" />
     <meta
       name="description"
-      content="Masood Salik — Automation Engineer with experience in embedded systems, software development, and data workflows."
+      content="Masood Salik, automation engineer in Islamabad. Data pipelines, engineering software and embedded hardware."
     />
-    <title>Masood Salik — Automation Engineer Portfolio</title>
+    <title>Masood Salik, Automation Engineer</title>
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Masood Salik — Automation Engineer Portfolio" />
+    <meta property="og:title" content="Masood Salik, Automation Engineer" />
     <meta
       property="og:description"
-      content="Automation Engineer with experience in embedded systems, software development, and data workflows."
+      content="Data pipelines, engineering software and embedded hardware."
     />
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="Masood Salik — Automation Engineer Portfolio" />
+    <meta name="twitter:title" content="Masood Salik, Automation Engineer" />
     <meta
       name="twitter:description"
-      content="Automation Engineer with experience in embedded systems, software development, and data workflows."
+      content="Data pipelines, engineering software and embedded hardware."
     />
 
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=2" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip the 3D scene</a>
@@ -40,7 +40,7 @@
 
       <nav aria-label="Character scenes">
         <a href="#workbench" data-nav-scene="0">Workbench</a>
-        <a href="#scanner" data-nav-scene="1">Systems scan</a>
+        <a href="#scanner" data-nav-scene="1">Skills</a>
         <a href="#projects" data-nav-scene="2">Projects</a>
       </nav>
 
@@ -60,7 +60,7 @@
         <span class="loading-line"><i></i></span>
       </div>
       <p class="webgl-fallback" data-webgl-fallback hidden>
-        The 3D scene needs WebGL. The written portfolio remains available below.
+        This browser can’t show the 3D scene. Everything else is below.
       </p>
       <div class="scene-counter" aria-hidden="true">
         <strong data-scene-current>01</strong>
@@ -72,18 +72,17 @@
     <main id="main">
       <section class="scene-section scene-section--workbench" id="workbench" data-scene="0">
         <div class="scene-copy scene-copy--hero">
-          <p class="eyebrow">Automation · embedded systems · software development</p>
           <h1>
             Masood
             <span>Salik</span>
           </h1>
           <p class="role-stamp">Automation Engineer</p>
           <p class="scene-summary">
-            I design the whole stack — from the analog world to the digital world, and
-            the AI-driven workflows that build, test and ship it faster.
+            I work across hardware and software. I design the electronics that
+            collect data, and build the pipelines that turn it into answers.
           </p>
           <a class="scroll-cue" href="#scanner">
-            Scroll to inspect the system
+            See what I do
             <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -91,60 +90,50 @@
 
       <section class="scene-section scene-section--scanner" id="scanner" data-scene="1">
         <div class="scene-copy scene-copy--scanner">
-          <p class="eyebrow">Capability scan / live</p>
-          <h2>One engineer.<br />Every layer of the stack.</h2>
+          <h2>Hardware and software, together.</h2>
         </div>
 
         <div class="scan-cards" aria-label="Engineering capabilities">
           <article>
-            <span>01</span>
-            <strong>Analog & mixed-signal — IC design</strong>
-            <small>15 GHz TIA · signal conditioning · low-noise design</small>
+            <strong>Automation and data</strong>
+            <small>Python, SQL, APIs, web scraping, Google Sheets and Excel</small>
           </article>
           <article>
-            <span>02</span>
-            <strong>PCB & embedded</strong>
-            <small>Altium · STM32 · dsPIC · sensor interfaces</small>
+            <strong>Build and deploy</strong>
+            <small>Git, Docker, Linux, and AI coding with Claude, Codex and Copilot</small>
           </article>
           <article>
-            <span>03</span>
-            <strong>FPGA bring-up</strong>
-            <small>Spartan · Artix · Zynq · Verilog validation</small>
+            <strong>Boards and firmware</strong>
+            <small>Altium, C, STM32, dsPIC and sensor interfaces</small>
           </article>
           <article>
-            <span>04</span>
-            <strong>AI-augmented workflow</strong>
-            <small>Claude · Codex · Copilot · automation & scraping</small>
+            <strong>FPGA and analog design</strong>
+            <small>Verilog on Spartan, Artix and Zynq, and high-speed amplifiers</small>
           </article>
         </div>
       </section>
 
       <section class="scene-section scene-section--projects" id="projects" data-scene="2">
         <div class="scene-copy scene-copy--projects">
-          <p class="eyebrow">Core skills / 04</p>
-          <h2>From schematic<br />to fabricated board.</h2>
+          <h2>Things I’ve designed and built.</h2>
         </div>
 
-        <div class="project-list" aria-label="Core skills">
-          <a href="#skills" data-project-index="0">
-            <span>01</span>
-            <strong>PCB &amp; board layout</strong>
-            <small>Multi-layer boards in Altium Designer</small>
+        <div class="project-list" aria-label="Selected work">
+          <a href="#all-projects" data-project-index="0">
+            <strong>15 GHz amplifier</strong>
+            <small>My master’s thesis at RWTH Aachen, in 65 nm CMOS</small>
           </a>
-          <a href="#skills" data-project-index="1">
-            <span>02</span>
-            <strong>Analog &amp; RF circuit design</strong>
-            <small>Front-ends, filters, signal conditioning</small>
+          <a href="#all-projects" data-project-index="1">
+            <strong>Biomedical monitor</strong>
+            <small>Sensors, NB-IoT alerts and SQL logging</small>
           </a>
           <a href="#skills" data-project-index="2">
-            <span>03</span>
-            <strong>Embedded firmware</strong>
-            <small>STM32 · dsPIC · FPGA bring-up</small>
+            <strong>FPGA validation</strong>
+            <small>Verilog on Spartan, Artix and Zynq</small>
           </a>
-          <a href="#skills">
-            <span>04</span>
-            <strong>AI-augmented workflow</strong>
-            <small>Claude, Codex &amp; Copilot for automation</small>
+          <a href="#all-projects">
+            <strong>Optim.AI</strong>
+            <small>MATLAB models in a web app on AWS</small>
           </a>
         </div>
       </section>
@@ -160,114 +149,115 @@
       </nav>
 
       <section class="content-section" id="about" aria-labelledby="about-title">
-        <p class="eyebrow">About</p>
-        <h2 id="about-title">A creative systems designer, end to end.</h2>
+        <h2 id="about-title">From the sensor to the spreadsheet</h2>
         <p class="section-lede">
-          I build automation for data and engineering workflows, develop software
-          that brings technical models into the browser, and design embedded systems
-          from schematic and firmware through prototype bring-up and testing.
+          I build automation for data and engineering work, put technical models in the
+          browser, and design embedded systems from the schematic to a tested prototype.
         </p>
         <p class="section-lede">
-          My background combines commercial hardware development with research
-          experience at RWTH Aachen University. My work has included analog
-          front-end and transimpedance-amplifier design, RFID antennas, IoT
-          biomedical systems, sensor integration, embedded control, and real-time
-          data acquisition. I am particularly interested in developing reliable
-          embedded and electronic products that move successfully from concept to
-          production.
+          I lead hardware design in Islamabad. Before that I did research at RWTH Aachen
+          and in Bangkok, on high-speed amplifiers, RFID antennas and biomedical IoT. I like
+          taking an idea all the way to something people can rely on.
         </p>
         <div class="expertise-grid">
           <article>
-            <strong>Analog/mixed-signal design</strong>
-            <p>High-performance analog circuits, signal conditioning, and mixed-signal system design with focus on precision and reliability.</p>
+            <strong>Automation and data pipelines</strong>
+            <p>Python scripts that collect data from devices, APIs and web pages, store it in SQL and report it in Google Sheets or Excel.</p>
           </article>
           <article>
-            <strong>PCB &amp; embedded systems</strong>
-            <p>Multi-layer PCB design in Altium and firmware development for STM32, dsPIC and FPGA platforms.</p>
+            <strong>Vibe coding, tested</strong>
+            <p>Tools and scrapers built with Claude, Codex and Copilot, tracked in Git, packaged in Docker and run on Linux.</p>
           </article>
           <article>
-            <strong>FPGA bring-up &amp; validation</strong>
-            <p>Spartan, Artix and Zynq development with Verilog coding, debug and validation.</p>
+            <strong>MATLAB and lab analysis</strong>
+            <p>Modelling, signal processing and measurement reports in MATLAB and Python, with interfaces other people can use.</p>
           </article>
           <article>
-            <strong>Lab data analysis &amp; automation</strong>
-            <p>Python and MATLAB-based pipelines for measurement, characterization and reporting.</p>
+            <strong>PCB and firmware</strong>
+            <p>Multi-layer boards in Altium, with C firmware for STM32 and dsPIC microcontrollers.</p>
           </article>
           <article>
-            <strong>AI-augmented workflow &amp; automation</strong>
-            <p>Vibe-coding with Claude, Codex and Copilot to script scrapers, automate repetitive lab and dev tasks, and compress build-test-iterate cycles.</p>
+            <strong>FPGA bring-up</strong>
+            <p>Verilog for Spartan, Artix and Zynq, from the first power-on to validation.</p>
           </article>
           <article>
-            <strong>Creative systems design</strong>
-            <p>Framing ambiguous problems as buildable systems — prototyping fast across hardware, software and interactive/3D interfaces like this site.</p>
+            <strong>Analog and mixed-signal design</strong>
+            <p>Amplifiers, filters and signal conditioning, designed for precision and low noise.</p>
           </article>
         </div>
       </section>
 
       <section class="content-section" id="education" aria-labelledby="education-title">
-        <p class="eyebrow">Education</p>
-        <h2 id="education-title">Trained across three countries.</h2>
+        <h2 id="education-title">Education</h2>
         <div class="timeline">
           <article>
-            <time>2022 – 2024 · Aachen, Germany</time>
+            <time>2022 – 2024<span>Aachen, Germany</span></time>
             <h3>M.Sc. Electrical Engineering, Information Technology</h3>
             <p class="company">RWTH Aachen University</p>
-            <p class="desc">Focus on high-frequency IC design and mixed-signal systems. Thesis on a 15 GHz transimpedance amplifier in TSMC 65 nm, verified at 25 Gbps.</p>
+            <p class="desc">I focused on high-frequency chip design and mixed-signal systems. My thesis was a 15 GHz transimpedance amplifier in TSMC 65 nm, verified at 25 Gbps.</p>
           </article>
           <article>
-            <time>2022 – 2024 · Bangkok, Thailand</time>
-            <h3>M.Eng. Electrical Engineering (double-degree exchange)</h3>
+            <time>2022 – 2024<span>Bangkok, Thailand</span></time>
+            <h3>M.Eng. Electrical Engineering (double degree)</h3>
             <p class="company">King Mongkut's University of Technology North Bangkok (KMUTNB)</p>
-            <p class="desc">Research assistantships in biomedical IoT sensing and RF antenna design alongside the RWTH program.</p>
+            <p class="desc">Alongside the RWTH programme, I worked as a research assistant on biomedical IoT sensing and RF antenna design.</p>
           </article>
           <article>
-            <time>Sep 2014 – Jun 2018 · Pakistan</time>
+            <time>Sep 2014 – Jun 2018<span>Pakistan</span></time>
             <h3>B.Sc. Electrical Engineering</h3>
             <p class="company">Pakistan Institute of Engineering &amp; Applied Sciences (PIEAS)</p>
-            <p class="desc">Grade: 3.96/4.00. Awarded the President's Gold Medal for securing the top position in BS Electrical Engineering.</p>
+            <p class="desc">I graduated first in electrical engineering with 3.96 out of 4.00, and received the President’s Gold Medal.</p>
           </article>
         </div>
       </section>
 
       <section class="content-section" id="experience" aria-labelledby="experience-title">
-        <p class="eyebrow">Experience</p>
-        <h2 id="experience-title">Five roles, three countries.</h2>
+        <h2 id="experience-title">Experience</h2>
         <div class="timeline">
           <article>
-            <time>Aug 2024 – Present · Islamabad, Pakistan</time>
+            <time>Aug 2024 – Present<span>Islamabad, Pakistan</span></time>
             <h3>Hardware Design Manager</h3>
-            <p class="desc">Lead embedded hardware design and prototyping initiatives. Work with Spartan/Artix/Zynq FPGAs and TI/dsPIC33/STM32 microcontrollers. Implement sensor interfacing and signal conditioning circuits. Develop Verilog and C code for bring-up, debug and validation.</p>
+            <p class="desc">I lead embedded hardware design and prototyping with Spartan, Artix and Zynq FPGAs and TI, dsPIC33 and STM32 microcontrollers. I design the sensor interfaces and signal conditioning, and write the Verilog and C for bring-up, debugging and validation.</p>
           </article>
           <article>
-            <time>Aug 2023 – Jul 2024 · Aachen, Germany</time>
-            <h3>Research Internship &amp; Master Thesis</h3>
+            <time>Aug 2023 – Jul 2024<span>Aachen, Germany</span></time>
+            <h3>Research intern and master’s researcher</h3>
             <p class="company">RWTH Aachen University</p>
-            <p class="desc">Developed a Python GUI integrating a MATLAB backend with ADS for high-frequency IC startup. Master thesis: transimpedance amplifier achieving 58.87 dB gain, 15 GHz bandwidth, verified 25 Gbps operation with BER ≈ 10⁻¹⁵ through eye-diagram analysis. Designed in TSMC 65 nm with 20.7 mW power and 0.135 mm² area.</p>
+            <p class="desc">I built a Python GUI that links a MATLAB backend with ADS for high-frequency IC design. For my thesis I designed a transimpedance amplifier with 58.87 dB gain and 15 GHz bandwidth. Eye-diagram analysis verified it at 25 Gbps with a bit error rate of about 10⁻¹⁵. It uses 20.7 mW and 0.135 mm² in TSMC 65 nm.</p>
           </article>
           <article>
-            <time>Dec 2023 – Jul 2024 · Aachen, Germany</time>
+            <time>Dec 2023 – Jul 2024<span>Aachen, Germany</span></time>
             <h3>Student Research Assistant</h3>
             <p class="company">WZL RWTH Aachen</p>
-            <p class="desc">Developed a MATLAB GUI for 3D object localization. Processed MEMS ultrasonic sensor data for spatial analysis and implemented signal processing algorithms for accurate positioning.</p>
+            <p class="desc">I built a MATLAB GUI that locates objects in 3D, and wrote the signal processing that turns MEMS ultrasonic sensor data into accurate positions.</p>
           </article>
           <article>
-            <time>Jan 2023 – Jul 2024 · Bangkok, Thailand</time>
+            <time>Jan 2023 – Jul 2024<span>Bangkok, Thailand</span></time>
             <h3>Research Assistant</h3>
             <p class="company">HFS Lab Bangkok</p>
-            <p class="desc">Built an IoT biomedical measurement system with real-time alerts. Implemented SQL logging and an interactive dashboard, integrating multiple sensors for comprehensive health monitoring.</p>
+            <p class="desc">I built a biomedical IoT system that combines several sensors, sends real-time alerts, logs its readings in SQL and shows them on an interactive dashboard.</p>
           </article>
           <article>
-            <time>May 2023 – Jul 2023 · Bangkok, Thailand</time>
-            <h3>Research Internship</h3>
-            <p class="desc">Designed an analog front-end emulator in Altium for RFID at 920 MHz. Developed a CST workflow for image-to-geometry import and simulated S11, matching networks and radiation patterns.</p>
+            <time>May 2023 – Jul 2023<span>Bangkok, Thailand</span></time>
+            <h3>Research intern</h3>
+            <p class="desc">I designed an analog front-end emulator for 920 MHz RFID in Altium. In CST, I built a workflow that turns images into geometry, and simulated S11, matching networks and radiation patterns.</p>
           </article>
         </div>
       </section>
 
       <section class="content-section" id="skills" aria-labelledby="skills-title">
-        <p class="eyebrow">Capabilities</p>
-        <h2 id="skills-title">Technical skills</h2>
+        <h2 id="skills-title">Skills</h2>
         <div class="skills-grid">
+          <div>
+            <h3>Automation and data</h3>
+            <ul>
+              <li>Python, SQL and APIs</li>
+              <li>Web scraping and data pipelines</li>
+              <li>Docker and Linux scheduling</li>
+              <li>Google Sheets and Excel reports</li>
+              <li>Vibe coding with Claude, Codex and Copilot</li>
+            </ul>
+          </div>
           <div>
             <h3>Signal conditioning</h3>
             <ul>
@@ -313,27 +303,23 @@
               <li>Power integrity</li>
             </ul>
           </div>
-          <div>
-            <h3>AI-augmented workflow</h3>
-            <ul>
-              <li>Vibe coding (Claude, Codex, Copilot)</li>
-              <li>Web scraping &amp; data pipelines</li>
-              <li>Workflow &amp; build automation</li>
-              <li>Rapid prototyping</li>
-            </ul>
-          </div>
         </div>
         <div class="tech-pills" aria-label="Tools and languages">
+          <span>Python</span>
+          <span>SQL</span>
+          <span>Docker</span>
+          <span>Linux</span>
+          <span>Git</span>
+          <span>Google Sheets</span>
+          <span>Excel</span>
           <span>Altium Designer</span>
           <span>ADS</span>
           <span>CST Studio</span>
           <span>LTSpice</span>
           <span>STM32</span>
           <span>FPGA / Verilog</span>
-          <span>Python</span>
           <span>MATLAB</span>
           <span>C/C++</span>
-          <span>Git</span>
           <span>Claude</span>
           <span>Codex</span>
           <span>GitHub Copilot</span>
@@ -341,99 +327,96 @@
       </section>
 
       <section class="content-section" id="all-projects" aria-labelledby="all-projects-title">
-        <p class="eyebrow">Selected systems</p>
         <h2 id="all-projects-title">Projects</h2>
         <div class="projects-grid">
           <article class="project-card is-featured">
             <time>Master thesis</time>
-            <h3>High-performance transimpedance amplifier — TSMC 65 nm CMOS</h3>
-            <p>58.87 dB gain, 15 GHz bandwidth, 16 pA/√Hz noise, verified at 25 Gbps.</p>
+            <h3>15 GHz transimpedance amplifier in TSMC 65 nm CMOS</h3>
+            <p>It turns the tiny current from a light sensor into a voltage the next circuit can read, with 58.87 dB gain, 16 pA/√Hz noise and verified operation at 25 Gbps.</p>
             <div class="tags"><span>IC design</span><span>Analog</span><span>TSMC 65nm</span><span>ADS</span><span>High-speed</span></div>
           </article>
           <article class="project-card">
             <time>2026</time>
-            <h3>This portfolio — interactive 3D character lab</h3>
-            <p>Custom WebGL/Three.js scene built and iterated with Claude, Codex and Copilot as coding partners — from character rigging to scroll choreography.</p>
+            <h3>This portfolio</h3>
+            <p>An interactive 3D site in Three.js, from the character to the scroll animation, built with Claude, Codex and Copilot.</p>
             <div class="tags"><span>Three.js</span><span>WebGL</span><span>AI-assisted dev</span><span>Creative coding</span></div>
           </article>
           <article class="project-card">
             <time>Aug 2024</time>
             <h3>Optim.AI</h3>
-            <p>Streamlit-based analytical web app on AWS leveraging the MATLAB Engine, so models run through a browser without requiring technical expertise.</p>
+            <p>I connected MATLAB models to a Streamlit web app on AWS, so a whole team can change the inputs and run the analysis from a browser.</p>
             <div class="tags"><span>Streamlit</span><span>AWS</span><span>MATLAB</span><span>Python</span></div>
           </article>
           <article class="project-card">
             <time>Feb – May 2023</time>
-            <h3>IoT-enabled biomedical system for weight and volume measurement</h3>
-            <p>IoT-based biomedical sensing system with NB-IoT connectivity (DEVIO NB-DEVKIT-I, ESP32), real-time alerts, SQL data logging and a dashboard for analysis. With King Mongkut's University of Technology North Bangkok.</p>
+            <h3>Biomedical weight and volume monitor</h3>
+            <p>An ESP32 and NB-IoT system with real-time alerts, SQL logging and a dashboard for analysis. Built with KMUTNB in Bangkok.</p>
             <div class="tags"><span>IoT</span><span>Embedded</span><span>ESP32</span><span>SQL</span><span>Healthcare</span></div>
           </article>
           <article class="project-card">
             <time>Nov – Dec 2022</time>
-            <h3>Collision avoidance system using YOLOv7</h3>
-            <p>Real-time object detection and collision-avoidance prototype using YOLOv7 with distance estimation and decision logic.</p>
+            <h3>Collision avoidance with YOLOv7</h3>
+            <p>A real-time prototype that detects objects, estimates their distance and decides how to avoid them.</p>
             <div class="tags"><span>Machine vision</span><span>Python</span><span>Deep learning</span></div>
           </article>
           <article class="project-card">
             <time>2019</time>
-            <h3>Cost-effective EECP system</h3>
-            <p>Low-cost Enhanced External Counterpulsation (EECP) prototype featuring pneumatic control, continuous ECG acquisition, and safety/monitoring algorithms for Chronic Stable Angina patients.</p>
+            <h3>Low-cost EECP system</h3>
+            <p>An external counterpulsation prototype for people with chronic stable angina, with pneumatic control, continuous ECG acquisition and safety monitoring.</p>
             <div class="tags"><span>Medical devices</span><span>PCB design</span><span>Control systems</span></div>
           </article>
           <article class="project-card">
             <time>Jul 2017 – Feb 2018</time>
             <h3>Electro-optical infrared payload</h3>
-            <p>Integrated multiple sensors with the TI Tiva C Series LaunchPad (EK-TM4C123GXL), developing real-time firmware for data acquisition, interpretation and processing, and configuring sensors and peripherals over serial interfaces. With PIEAS.</p>
+            <p>Several sensors on a TI Tiva C LaunchPad, with real-time firmware to collect and process their data. Built at PIEAS.</p>
             <div class="tags"><span>Microcontrollers</span><span>Embedded systems</span></div>
           </article>
           <article class="project-card">
             <time>Apr – Aug 2017</time>
-            <h3>RC plane design &amp; manufacturing (DBFC-12)</h3>
-            <p>Designed and built the "MATTAR" RC plane based on aerodynamic simulations for the DBFC-12 competition. With PIEAS.</p>
+            <h3>MATTAR RC plane</h3>
+            <p>Designed from aerodynamic simulations and built for the DBFC-12 competition with a team at PIEAS.</p>
             <div class="tags"><span>Teamwork</span><span>Project management</span></div>
           </article>
           <article class="project-card">
             <time>Jan – Apr 2017</time>
-            <h3>1 kVA SPWM inverter design</h3>
-            <p>Sinusoidal PWM inverter designed in LTSpice achieving 80% efficiency and 15% THD. With PIEAS.</p>
+            <h3>1 kVA SPWM inverter</h3>
+            <p>A sinusoidal PWM inverter designed in LTSpice, reaching 80% efficiency with 15% THD.</p>
             <div class="tags"><span>Power electronics</span><span>LTSpice</span><span>R&amp;D</span></div>
           </article>
           <article class="project-card">
             <time>Jun – Sep 2015</time>
-            <h3>Autonomous robot for NERC competition</h3>
-            <p>Autonomous robot with custom electronics, motor drivers, and Dijkstra-based path planning. With PIEAS.</p>
+            <h3>Autonomous robot for NERC</h3>
+            <p>Custom electronics and motor drivers, with Dijkstra’s algorithm planning the path.</p>
             <div class="tags"><span>Microcontrollers</span><span>Robotics</span></div>
           </article>
         </div>
       </section>
 
       <section class="content-section" id="publications" aria-labelledby="publications-title">
-        <p class="eyebrow">Publications</p>
-        <h2 id="publications-title">Published work</h2>
+        <h2 id="publications-title">Publications</h2>
         <div class="publication-list">
           <article>
             <h3>Transparent UHF-RFID Tag Antenna for IoT Applications</h3>
-            <span>IEEE · 2024</span>
+            <span>IEEE, 2024</span>
           </article>
           <article>
             <h3>Tri-Beam UHF-RFID Tag Antenna for Indoor Asset Tracking</h3>
-            <span>IEEE · 2024</span>
+            <span>IEEE, 2024</span>
           </article>
           <article>
             <h3>Automatic Human Facial Affect Classification</h3>
-            <span>MAJICC · 2021</span>
+            <span>MAJICC, 2021</span>
           </article>
           <article>
             <h3>HP-GRU Model for Wall Following Robot</h3>
-            <span>Int'l Journal of Robotics and Control · 2021</span>
+            <span>International Journal of Robotics and Control, 2021</span>
           </article>
         </div>
       </section>
 
       <section class="content-section content-section--contact" id="contact" aria-labelledby="contact-title">
-        <p class="eyebrow">Contact</p>
-        <h2 id="contact-title">Let's build something reliable.</h2>
-        <p class="section-lede">Based in Pakistan, open to hardware design and embedded systems work worldwide.</p>
+        <h2 id="contact-title">Let’s build something reliable</h2>
+        <p class="section-lede">I’m based in Islamabad, Pakistan, and open to automation, software and hardware work worldwide.</p>
         <div class="contact-links">
           <a class="is-primary" href="https://www.linkedin.com/in/masoodsalik/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
           <a href="https://github.com/Masood-Salik" target="_blank" rel="noreferrer">GitHub ↗</a>
@@ -446,6 +429,6 @@
       </footer>
     </main>
 
-    <script type="module" src="./scene.js?v=scanner-clearance"></script>
+    <script type="module" src="./scene.js?v=2"></script>
   </body>
 </html>

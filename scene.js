@@ -37,9 +37,9 @@ const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 100);
 camera.position.set(0.2, 4.15, 12.3);
 
-const cream = new THREE.Color(0xf3ead9);
+const cream = new THREE.Color(0xeef3f9);
 const navy = new THREE.Color(0x061a40);
-const projectsCream = new THREE.Color(0xeee2cb);
+const projectsCream = new THREE.Color(0xdde8f6);
 const currentBackground = cream.clone();
 scene.background = currentBackground;
 scene.fog = new THREE.Fog(cream, 14, 28);
@@ -630,14 +630,14 @@ function createProjectModules() {
   group.scale.setScalar(0.001);
   const data = [
     ["TIA / 25 Gbps", "TSMC 65 nm", "#42e5ee"],
-    ["BIOMED / IoT", "Sensors + alerts", "#ff7a18"],
+    ["BIOMED / IoT", "Sensors + alerts", "#ffc936"],
     ["FPGA / ZYNQ", "Bring-up + test", "#f0dd65"],
   ];
 
   const modules = data.map(([title, subtitle, accent], index) => {
     const moduleGroup = new THREE.Group();
     const moduleMaterial = new THREE.MeshStandardMaterial({
-      color: index === 1 ? 0x9a3e12 : 0x0d2b59,
+      color: index === 1 ? 0x7a5c0c : 0x0d2b59,
       metalness: 0.18,
       roughness: 0.52,
     });
@@ -664,12 +664,12 @@ const scanner = createScanner();
 const projectModules = createProjectModules();
 world.add(character.root, workbench, scanner.group, projectModules.group);
 
-const floor = mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshStandardMaterial({ color: 0xdecfb7, roughness: 0.94 }), [0, -0.08, -2]);
+const floor = mesh(new THREE.PlaneGeometry(64, 64), new THREE.MeshStandardMaterial({ color: 0xcbd8e8, roughness: 0.94 }), [0, -0.08, -2]);
 floor.rotation.x = -Math.PI / 2;
 floor.receiveShadow = true;
 world.add(floor);
 
-const grid = new THREE.GridHelper(56, 56, 0x9a856b, 0xcdbfa9);
+const grid = new THREE.GridHelper(56, 56, 0x7d92ad, 0xb5c4d8);
 grid.position.set(0, -0.025, -2);
 grid.material.transparent = true;
 grid.material.opacity = 0.28;
@@ -783,9 +783,9 @@ function updateEnvironment(time) {
   scene.background.copy(currentBackground);
   scene.fog.color.copy(currentBackground);
 
-  floor.material.color.lerpColors(new THREE.Color(0xdecfb7), new THREE.Color(0x06204d), stateOne);
-  floor.material.color.lerp(new THREE.Color(0xd9c8aa), stateTwo);
-  grid.material.color.set(stateOne > 0.45 && stateTwo < 0.45 ? 0x42e5ee : 0x9a856b);
+  floor.material.color.lerpColors(new THREE.Color(0xcbd8e8), new THREE.Color(0x06204d), stateOne);
+  floor.material.color.lerp(new THREE.Color(0xbfd0e6), stateTwo);
+  grid.material.color.set(stateOne > 0.45 && stateTwo < 0.45 ? 0x42e5ee : 0x7d92ad);
   grid.material.opacity = THREE.MathUtils.lerp(0.28, 0.55, scannerFocus);
 
   rimLight.intensity = THREE.MathUtils.lerp(12, 32, scannerFocus);
@@ -802,7 +802,17 @@ const orbitOffset = new THREE.Vector3();
 // grid and directional light stay in a fixed relationship, so cast shadows no longer
 // slide across the ground as the view is rotated.
 function updateCamera() {
-  const mobile = window.innerWidth < 700;
+  const mobile = window.innerWidth <= 900;
+  // Slide the picture away from the text. Small screens show it smaller, below the
+  // introduction and then above the lists. Narrow windows slide it sideways.
+  const width = window.innerWidth;
+  const height = window.innerHeight;
+  const blend = clamp(sceneBlend, 0, 1);
+  const narrow = clamp((1.6 - width / height) / 0.46, 0, 1);
+  const shiftX = mobile ? 0 : THREE.MathUtils.lerp(0.02 + narrow * 0.1, narrow * -0.06, blend);
+  const shiftY = mobile ? THREE.MathUtils.lerp(0.24, -0.1, blend) : 0;
+  camera.zoom = mobile ? 0.49 : 1;
+  camera.setViewOffset(width, height, -shiftX * width, -shiftY * height, width, height);
   orbitTarget.set(mobile ? 1.1 : 1.35, 3.0, -0.35);
 
   const radius = mobile ? 16.6 : 13.75;
@@ -929,11 +939,11 @@ const sceneObserver = new IntersectionObserver(
     });
 
     const lightHeader = targetScene === 1;
-    document.querySelector(".site-header").style.color = lightHeader ? "#ffffff" : "#171714";
+    document.querySelector(".site-header").style.color = lightHeader ? "#ffffff" : "#13203a";
     document.querySelector(".site-header nav").style.background = lightHeader
       ? "rgba(6, 26, 64, .78)"
-      : "rgba(243, 234, 217, .84)";
-    document.querySelector(".header-contact").style.color = "#171714";
+      : "rgba(238, 243, 249, .84)";
+    document.querySelector(".header-contact").style.color = "#13203a";
 
     if (reducedMotion) renderFrame(0);
   },

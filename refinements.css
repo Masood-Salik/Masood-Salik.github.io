@@ -20,11 +20,11 @@ body[data-active-scene="1"] .brand small {
 }
 
 body[data-active-scene="2"] .site-header {
-  color: #171714 !important;
+  color: #13203a !important;
 }
 
 body[data-active-scene="2"] .site-header nav {
-  background: rgb(243 234 217 / 0.88) !important;
+  background: rgb(238 243 249 / 0.88) !important;
 }
 
 .scene-section {
@@ -35,11 +35,6 @@ body[data-active-scene="2"] .site-header nav {
   .scene-copy h1,
   .scene-copy h2 {
     max-width: calc(100vw - 28px);
-    overflow-wrap: anywhere;
-  }
-
-  .scene-copy h2 {
-    font-size: clamp(2.85rem, 15vw, 4.4rem);
   }
 
   .role-stamp {
@@ -51,4 +46,29 @@ body[data-active-scene="2"] .site-header nav {
   .webgl-canvas {
     max-width: 100vw;
   }
+}
+
+body[data-active-scene="1"] .site-header nav a[aria-current="true"] {
+  background: #fff;
+  color: #13203a;
+}
+
+body[data-active-scene="1"] .scene-counter,
+body[data-active-scene="1"] .scene-counter :not(span) {
+  color: #fff;
+}
+
+/* The section menu takes over once the 3D scenes have scrolled away. */
+.site-header {
+  transition: transform 0.25s, visibility 0.25s;
+}
+
+body.past-scenes .site-header {
+  visibility: hidden;
+  transform: translateY(-100%);
+}
+
+/* Without WebGL there is no navy scene behind the white text. */
+body:has(.webgl-fallback:not([hidden])) .scene-section--scanner {
+  background: #061a40;
 }
