@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f3f6fa">
+  <meta name="description" content="Masood Salik, automation engineer in Islamabad. Data pipelines, engineering software and embedded hardware.">
+  <title>Masood Salik • Automation Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%232f6bea'/%3E%3C/svg%3E">
+  <link rel="preload" href="../studio/assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="motion.css">
+  <script type="module" src="motion.js"></script>
+</head>
+<body id="home">
+  <svg width="0" height="0" aria-hidden="true" class="defs"><clipPath id="cutout" clipPathUnits="objectBoundingBox"><path d="M0 0H1V.54H.88A.38 .38 0 1 1 .12 .54H0Z"/></clipPath></svg>
+  <a class="skip" href="#automation">Skip to work</a>
+  <header class="wrap">
+    <a class="logo" href="#home" aria-label="Masood Salik home">MS</a>
+    <nav aria-label="Main"><a href="#automation">Work</a><a href="#experience">Experience</a><a href="#education">Education</a></nav>
+    <a class="button" href="https://www.linkedin.com/in/masoodsalik/" target="_blank" rel="noopener noreferrer">Let’s connect</a>
+  </header>
+  <main>
+    <div class="story wrap">
+      <div class="visual">
+        <div class="stage">
+          <canvas id="disc" aria-hidden="true"></canvas>
+          <div class="orbit" aria-hidden="true"><b></b><b></b></div>
+          <div class="model">
+            <img class="poster" src="../studio/assets/still.webp?v=6" alt="Masood Salik wearing silver glasses and a navy suit" width="1343" height="1343" fetchpriority="high">
+            <canvas id="portrait" tabindex="0" role="img" aria-label="3D portrait of Masood Salik. Drag or press the left and right arrows to turn, Home to reset."></canvas>
+          </div>
+        </div>
+        <p class="hint">Drag to turn</p>
+      </div>
+
+      <div class="chapters">
+        <section data-scene aria-label="Introduction">
+          <p class="role">Automation engineer, Islamabad</p>
+          <h1><span>Masood</span> <span>Salik</span></h1>
+          <p class="lead">I work across hardware and software. I design the electronics that collect data, and build the pipelines that turn it into answers.</p>
+          <div class="actions">
+            <a class="button dark" href="#automation">See my work</a>
+            <a class="button" href="https://github.com/Masood-Salik" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </section>
+
+        <section data-scene id="automation">
+          <h2>From sensor to spreadsheet</h2>
+          <p>I can build every step, from the circuit to the report. Follow one reading through the pipeline.</p>
+          <div class="steps">
+            <details name="step" open><summary>Read the sensor in C</summary><p>It starts on the hardware. Firmware on a microcontroller samples the sensor and sends each reading out.</p><pre><code>uint16_t raw = adc_read(TEMP_CHANNEL);</code></pre></details>
+            <details name="step"><summary>Collect it with Python</summary><p>A script fetches the readings from the device or an API, and checks them before saving.</p><pre><code>rows = requests.get(url, timeout=10).json()</code></pre></details>
+            <details name="step"><summary>Query it with SQL</summary><p>Every reading goes into a database, where one query can answer the question.</p><pre><code>SELECT sensor, AVG(value)
+FROM readings GROUP BY sensor;</code></pre></details>
+            <details name="step"><summary>Vibe code the tool</summary><p>I build the tool around the data with Claude, Codex and Copilot, then test it on real readings.</p><pre><code>“Flag any sensor that has been silent for an hour.”</code></pre></details>
+            <details name="step"><summary>Track it in Git</summary><p>Each change is saved with a reason, so I can review it or go back.</p><pre><code>git commit -m "Flag silent sensors"</code></pre></details>
+            <details name="step"><summary>Package it in Docker</summary><p>The tool and everything it needs go into one container, so it runs the same anywhere.</p><pre><code>docker compose up -d</code></pre></details>
+            <details name="step"><summary>Schedule it on Linux</summary><p>A server runs the job every morning, with nobody at the keyboard.</p><pre><code>0 6 * * *  /srv/report/run.sh</code></pre></details>
+            <details name="step"><summary>Report in Google Sheets or Excel</summary><p>The results arrive in a spreadsheet the whole team can open.</p><pre><code>report.to_excel("sensors.xlsx")</code></pre></details>
+          </div>
+        </section>
+
+        <section data-scene id="signal">
+          <h2>A 15 GHz amplifier</h2>
+          <p>For my master’s thesis at RWTH Aachen I designed a transimpedance amplifier in TSMC 65 nm CMOS. It turns the tiny current from a light sensor into a voltage the next circuit can read.</p>
+          <dl class="figures">
+            <div><dt>Bandwidth</dt><dd>15 <small>GHz</small></dd></div>
+            <div><dt>Gain</dt><dd>58.87 <small>dB</small></dd></div>
+            <div><dt>Verified at</dt><dd>25 <small>Gbps</small></dd></div>
+          </dl>
+          <p class="note">Behind me is an eye diagram, the standard check for a fast link. The more open the gap, the easier it is to tell a 1 from a 0. This one is drawn from a simple model, not my measurements.</p>
+        </section>
+
+        <section data-scene id="board">
+          <h2>Boards and firmware</h2>
+          <p>I lay out multi-layer boards in Altium, then write the code that runs on them, for STM32 and dsPIC microcontrollers and for Spartan, Artix and Zynq FPGAs.</p>
+          <p>At HFS Lab in Bangkok I built a biomedical monitor that measures weight and volume, sends alerts over NB-IoT and logs its readings in SQL.</p>
+          <ul class="tags"><li>Altium Designer</li><li>STM32</li><li>dsPIC33</li><li>FPGA</li><li>Verilog</li><li>C/C++</li><li>ESP32</li></ul>
+        </section>
+
+        <section data-scene id="screen">
+          <h2>MATLAB in a browser</h2>
+          <p>I use MATLAB for modelling, signal processing and engineering tools. In Optim.AI, I connected MATLAB models to a Streamlit web app on AWS, so a whole team can change the inputs and run the analysis from a browser.</p>
+          <ul class="tags"><li>Python</li><li>MATLAB</li><li>Streamlit</li><li>AWS</li></ul>
+          <div class="try">
+            <button class="button" id="descend">Search again</button>
+            <p class="note">The dot starts somewhere new and moves downhill to a low point, the way an optimiser looks for the best answer. It’s an illustration, not the app itself.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="wrap block" id="projects">
+      <h2>More things I’ve built</h2>
+      <div class="rows">
+        <details name="project"><summary><span>Collision avoidance with YOLOv7</span><small>Machine vision</small><time>2022</time></summary><p>A real-time prototype that detects objects, estimates their distance and decides how to avoid them.</p></details>
+        <details name="project"><summary><span>Low-cost EECP system</span><small>Medical devices</small><time>2019</time></summary><p>An external counterpulsation prototype for people with chronic stable angina, with pneumatic control, continuous ECG acquisition and safety monitoring.</p></details>
+        <details name="project"><summary><span>Electro-optical infrared payload</span><small>Embedded systems</small><time>2017 – 2018</time></summary><p>Several sensors on a TI Tiva C LaunchPad, with real-time firmware to collect and process their data. Built at PIEAS.</p></details>
+        <details name="project"><summary><span>MATTAR RC plane</span><small>Aerodynamics</small><time>2017</time></summary><p>Designed from aerodynamic simulations and built for the DBFC-12 competition with a team at PIEAS.</p></details>
+        <details name="project"><summary><span>1 kVA SPWM inverter</span><small>Power electronics</small><time>2017</time></summary><p>A sinusoidal PWM inverter designed in LTSpice, reaching 80% efficiency with 15% THD.</p></details>
+        <details name="project"><summary><span>Autonomous robot for NERC</span><small>Robotics</small><time>2015</time></summary><p>Custom electronics and motor drivers, with Dijkstra’s algorithm planning the path.</p></details>
+      </div>
+    </section>
+
+    <section class="wrap block" id="experience">
+      <h2>Where I’ve worked</h2>
+      <ol class="jobs">
+        <li><p><time>Aug 2024 – present</time>Islamabad, Pakistan</p><div><h3>Hardware Design Manager</h3><p>I lead embedded hardware design and prototyping, including sensor interfaces, signal conditioning, and Verilog and C for bring-up and validation.</p></div></li>
+        <li><p><time>Aug 2023 – Jul 2024</time>Aachen, Germany</p><div><h3>Research intern and master’s researcher, RWTH Aachen</h3><p>I built a Python GUI that links a MATLAB backend with ADS for high-frequency IC design, then designed the 15 GHz amplifier for my thesis.</p></div></li>
+        <li><p><time>Dec 2023 – Jul 2024</time>Aachen, Germany</p><div><h3>Student Research Assistant, WZL RWTH Aachen</h3><p>I processed MEMS ultrasonic sensor data and built a MATLAB GUI that locates objects in 3D.</p></div></li>
+        <li><p><time>Jan 2023 – Jul 2024</time>Bangkok, Thailand</p><div><h3>Research Assistant, HFS Lab</h3><p>I built the biomedical IoT monitor, its SQL logging and an interactive dashboard.</p></div></li>
+        <li><p><time>May – Jul 2023</time>Bangkok, Thailand</p><div><h3>Research intern</h3><p>I designed an analog front-end emulator for 920 MHz RFID and simulated antennas and matching networks in CST.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="medal" id="education">
+      <div class="wrap">
+        <p class="grade">3.96<small>out of 4.00</small></p>
+        <div><h2>President’s Gold Medal</h2><p>I finished first in electrical engineering at the Pakistan Institute of Engineering and Applied Sciences in 2018. Graduate study then took me to Germany and Thailand.</p></div>
+        <ul>
+          <li><h3>RWTH Aachen University</h3><p>M.Sc. Electrical Engineering, Information Technology</p><time>2022 – 2024</time></li>
+          <li><h3>KMUTNB, Bangkok</h3><p>M.Eng. Electrical Engineering, double degree</p><time>2022 – 2024</time></li>
+          <li><h3>PIEAS, Pakistan</h3><p>B.Sc. Electrical Engineering</p><time>2014 – 2018</time></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="wrap block" id="publications">
+      <h2>Published work</h2>
+      <ul class="papers">
+        <li><h3>Transparent UHF-RFID Tag Antenna for IoT Applications</h3><p>IEEE, 2024</p></li>
+        <li><h3>Tri-Beam UHF-RFID Tag Antenna for Indoor Asset Tracking</h3><p>IEEE, 2024</p></li>
+        <li><h3>Automatic Human Facial Affect Classification</h3><p>MAJICC, 2021</p></li>
+        <li><h3>HP-GRU Model for Wall Following Robot</h3><p>International Journal of Robotics and Control, 2021</p></li>
+      </ul>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap">
+      <h2>Have something to build?</h2>
+      <a class="button" href="https://www.linkedin.com/in/masoodsalik/" target="_blank" rel="noopener noreferrer">Message me on LinkedIn</a>
+      <a class="button" href="https://github.com/Masood-Salik" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </footer>
+  <nav class="versions" aria-label="Design versions"><a href="../">Lab</a><a href="../studio/">Studio</a><a href="./" aria-current="page">Motion</a></nav>
+</body>
+</html>
