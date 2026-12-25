@@ -9,6 +9,10 @@ const disc=createDisc($("#disc"));
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const lerp=(a,b,t)=>a+(b-a)*t;
 const smooth=t=>t*t*(3-2*t);
+// A blink closes fast and opens slower. Now and then a second one follows at once.
+const BLINK=280;
+const lidAt=ms=>ms<=0||ms>=BLINK?0:ms<80?smooth(ms/80):ms<120?1:1-smooth((ms-120)/(BLINK-120));
+const nextBlink=()=>Math.random()<.15?150:2000+Math.random()*3500;
 
 // One pose per chapter: turn of the body, extra turn of the head, tilt, size.
 const poses=[[-.2,.06,0,1],[.42,.14,.05,.87],[-.62,-.12,.03,.87],[.5,.16,.09,.87],[-.42,.1,-.02,.87]];
@@ -16,6 +20,8 @@ const look={x:0,y:0};
 let portrait=null, down=null, raf=0, last=0, time=0, visible=true;
 let scene=0, offset=0, speed=0, nodAt=-1e4, blinkAt=1500, chapter=0;
 let slow=0, calm=false, drawn="", acted=0;
+let shut=null, closeEyes=null;
+const film=document.createElement("canvas").getContext("2d");
 
 // Where the reader is, from 0 (introduction) to the last. Each chapter holds, then hands over.
 function measure(){
@@ -37,6 +43,7 @@ function frame(now){
   if(portrait && !still && !calm){
     slow=gap>80?slow+1:0;
     calm=slow>3;
+    if(calm) setTimeout(calmBlink,800);
   }
   if(!still) time+=dt;
   const target=measure();
@@ -48,12 +55,29 @@ function frame(now){
   if(!calm || pose!==drawn || now-nodAt<1100){ portrait?.(now,dt,still||calm); drawn=now-nodAt<1100?"":pose; }
   if(!still && (!calm || now-acted<4000)) wake();
 }
+// Drawing the head takes longer than a blink when calm. Draw the closed eyes once
+// per pose, then slide that picture down over the open ones.
+function calmBlink(){
+  const began=performance.now();
+  if(!visible || document.hidden || reduced.matches || down || began-Math.max(acted,nodAt)<1200)
+    return setTimeout(calmBlink,600);
+  shut??=closeEyes();
+  const start=performance.now();
+  const step=()=>{
+    const ms=performance.now()-start, k=lidAt(ms);
+    film.clearRect(0,0,film.canvas.width,film.canvas.height);
+    if(shut && k) film.drawImage(shut.image,shut.x,shut.y,shut.w,shut.h*k,shut.left+shut.x,shut.top+shut.y,shut.w,shut.h*k);
+    if(shut && ms<BLINK) requestAnimationFrame(step);
+    else setTimeout(calmBlink,nextBlink());
+  };
+  requestAnimationFrame(step);
+}
 function wake(){ if(!raf) raf=requestAnimationFrame(frame); }
 
 async function start(){
   const [T,{buildPortrait}]=await Promise.all([
     import("../vendor/three-runtime.min.js"),import("../studio/portrait.js?v=6")]);
-  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:"low-power"});
+  const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:"low-power"});
   const world=new T.Scene();
   const camera=new T.OrthographicCamera(-800,800,800,-800,10,6000);
   camera.position.set(0,-655,3200);
@@ -88,11 +112,40 @@ async function start(){
     eyes.gaze.value.x=lerp(eyes.gaze.value.x,clamp(gx*7+(turn+gx*.24-pivot.rotation.y)*26,-7,7),fast);
     eyes.gaze.value.y=lerp(eyes.gaze.value.y,clamp(gy*3,-2,2.5),fast);
     eyes.brow.value=nod*4;
-    const lid=(time-blinkAt)/190;
-    eyes.blink.value=!still && lid>0 && lid<1?Math.sin(Math.PI*lid)**.7:0;
-    if(lid>=1) blinkAt=time+1800+Math.random()*3600;
+    eyes.blink.value=still?0:lidAt(time-blinkAt);
+    if(time-blinkAt>=BLINK) blinkAt=time+nextBlink();
     renderer.render(world,camera);
+    if(shut){ shut=null; film.clearRect(0,0,film.canvas.width,film.canvas.height); }
     visual.classList.add("ready");
+  };
+  film.canvas.style.pointerEvents="none";
+  film.canvas.setAttribute("aria-hidden","true");
+  canvas.after(film.canvas);
+  closeEyes=()=>{
+    const {width,height}=canvas, ratio=renderer.getPixelRatio();
+    const left=Math.round(width*.15), top=Math.round(height*.15), w=Math.round(width*.7), h=Math.round(height*.4);
+    film.canvas.width=width; film.canvas.height=height;
+    const grab=()=>{
+      const c=document.createElement("canvas").getContext("2d",{willReadFrequently:true});
+      c.canvas.width=w; c.canvas.height=h;
+      c.drawImage(canvas,left,top,w,h,0,0,w,h);
+      return c;
+    };
+    const draw=blink=>{ eyes.blink.value=blink; renderer.render(world,camera); };
+    renderer.setScissor(left/ratio,(height-top-h)/ratio,w/ratio,h/ratio);
+    renderer.setScissorTest(true);
+    const open=grab().getImageData(0,0,w,h).data;
+    draw(1); const image=grab(), closed=image.getImageData(0,0,w,h).data;
+    draw(0);
+    renderer.setScissorTest(false);
+    // Only the lids differ between the two pictures.
+    let x0=w, x1=-1, y0=h, y1=-1;
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++){
+      const i=(y*w+x)*4;
+      if(Math.abs(open[i]-closed[i])+Math.abs(open[i+1]-closed[i+1])+Math.abs(open[i+2]-closed[i+2])<24) continue;
+      x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y);
+    }
+    return {image:image.canvas,left,top,x:x0,y:y0,w:Math.max(0,x1-x0+1),h:Math.max(0,y1-y0+1)};
   };
   const resize=()=>{
     const size=canvas.clientWidth;
